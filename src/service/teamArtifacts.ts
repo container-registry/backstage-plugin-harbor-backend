@@ -1,15 +1,14 @@
-import { getRootLogger } from '@backstage/backend-common';
+import { LoggerService } from '@backstage/backend-plugin-api';
 import { Config } from '@backstage/config';
 import fetch from 'node-fetch';
 import * as redis from 'redis';
-
-const logger = getRootLogger()
 
 export async function getTeamArtifacts(
   body: string,
   team: string,
   componentType: string,
-  redisConfig: Config | undefined
+  redisConfig: Config | undefined,
+  logger: LoggerService
 ) {
   const RepoInformation: RepoInformation[] = JSON.parse(JSON.stringify(body))
 
@@ -35,14 +34,17 @@ export async function getTeamArtifacts(
       : HarborArtifacts
   }
 
-  const Artifacts = await teamArtifacts(RepoInformation)
+  const Artifacts = await teamArtifacts(RepoInformation, logger)
 
   await client.set(`${team}Artifacts`, JSON.stringify(Artifacts))
   client.expire(`${team}Artifacts`, 3600)
   return Artifacts
 }
 
-async function teamArtifacts(RepoInformation: RepoInformation[]) {
+async function teamArtifacts(
+  RepoInformation: RepoInformation[],
+  logger: LoggerService
+) {
   const repoArtifacts: Artifact[] = []
   const errorMsgs: HarborErrors[] = []
 

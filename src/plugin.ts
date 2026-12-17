@@ -1,4 +1,3 @@
-import { loggerToWinstonLogger } from '@backstage/backend-common';
 import {
   coreServices,
   createBackendPlugin,
@@ -22,9 +21,7 @@ export const harborBackendPlugin = createBackendPlugin({
       },
       async init({ http, logger, config }) {
         logger.info('Harbor backend plugin is running');
-        http.use(
-          await createRouter({ config, logger: loggerToWinstonLogger(logger) }),
-        );
+        http.use(await createRouter({ config, logger }));
       },
     });
   },
