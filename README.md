@@ -72,6 +72,9 @@ Now go to configuration step.
 
 #### Old backend
 
+> **Deprecated:** `createRouter` is deprecated and will be removed in a
+> future release. Please migrate to the new backend system.
+
 ```bash
 yarn --cwd packages/backend @bestsellerit/backstage-plugin-harbor-backend
 ```
@@ -145,7 +148,13 @@ metadata:
 
 Everyone is welcome to contribute to this repository. Feel free to raise [issues](https://github.com/container-registry/backstage-plugin-harbor-backend/issues) or to submit [Pull Requests.](https://github.com/container-registry/backstage-plugin-harbor-backend/pulls)
 
-To test the plugin locally set environment variables APP_CONFIG_harbor_baseUrl, APP_CONFIG_harbor_username and APP_CONFIG_harbor_password. Run "yarn start" and access the endpoint at http://localhost:7007/artifacts?project={your-project-name}&repository={your-repo-name}
+To test the plugin locally, add it to a Backstage backend as described in
+[Enabling backend](#enabling-backend), configure it as described in
+[Configuration](#configuration), and access the endpoint at:
+
+```text
+http://localhost:7007/api/harbor/artifacts?project={your-project-name}&repository={your-repo-name}
+```
 
 
 ## History

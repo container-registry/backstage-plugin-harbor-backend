@@ -14,21 +14,28 @@
  * limitations under the License.
  */
 
-import { errorHandler } from '@backstage/backend-common';
+import { LoggerService } from '@backstage/backend-plugin-api';
 import { Config } from '@backstage/config';
 import express from 'express';
 import Router from 'express-promise-router';
-import { Logger } from 'winston';
 import { getArtifacts } from './artifact';
 import { repoSearch } from './search';
 import { getTeamArtifacts } from './teamArtifacts';
 import { getHarborInstances } from './config';
 
+/**
+ * @deprecated Please migrate to the new backend system as this will be removed in the future.
+ * @public
+ */
 export interface RouterOptions {
-  logger: Logger
+  logger: LoggerService
   config: Config
 }
 
+/**
+ * @deprecated Please migrate to the new backend system as this will be removed in the future.
+ * @public
+ */
 export async function createRouter(
   options: RouterOptions
 ): Promise<express.Router> {
@@ -63,7 +70,8 @@ export async function createRouter(
       request.body,
       team,
       componentType,
-      redisConfig
+      redisConfig,
+      logger
     )
 
     response.send(artifacts)
@@ -86,6 +94,5 @@ export async function createRouter(
   router.get('/health', (_, response) => {
     response.send({ status: 'ok' })
   })
-  router.use(errorHandler())
   return router
 }
